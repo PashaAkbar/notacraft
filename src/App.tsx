@@ -129,6 +129,15 @@ export function App() {
     saveSavedInvoices(merged);
   };
 
+  const handleQuickFill = (patch: Partial<InvoiceDocument>, summaryText: string) => {
+    setDoc((prev) => ({
+      ...prev,
+      ...patch,
+      updatedAt: new Date().toISOString(),
+    }));
+    setNotice({ kind: 'info', text: summaryText });
+  };
+
   const handleSaveProfile = () => {
     const name = doc.senderName.trim();
     if (!name) {
@@ -303,6 +312,7 @@ export function App() {
             isPro={isPro}
             profiles={profiles}
             onChange={setDoc}
+            onQuickFill={handleQuickFill}
             onSaveProfile={handleSaveProfile}
             onApplyProfile={handleApplyProfile}
             onDeleteProfile={handleDeleteProfile}

@@ -10,12 +10,14 @@ import type {
 } from '../types/invoice';
 import { CURRENCIES, TAX_PRESETS, createEmptyLineItem, formatMoney } from '../utils/invoiceMath';
 import { ArrowDownIcon, ArrowUpIcon, CopyIcon, PlusIcon, TrashIcon } from './Icons';
+import { QuickFillCard } from './QuickFillCard';
 
 interface EditorPanelProps {
   doc: InvoiceDocument;
   isPro: boolean;
   profiles: SenderProfile[];
   onChange: (next: InvoiceDocument) => void;
+  onQuickFill: (patch: Partial<InvoiceDocument>, summaryText: string) => void;
   onSaveProfile: () => void;
   onApplyProfile: (profile: SenderProfile) => void;
   onDeleteProfile: (id: string) => void;
@@ -27,6 +29,7 @@ export function EditorPanel({
   isPro,
   profiles,
   onChange,
+  onQuickFill,
   onSaveProfile,
   onApplyProfile,
   onDeleteProfile,
@@ -100,6 +103,8 @@ export function EditorPanel({
 
   return (
     <div className="editor-stack">
+      <QuickFillCard issueDate={doc.issueDate} onApplyPatch={onQuickFill} />
+
       <section className="card" aria-labelledby="sec-doc-meta">
         <div className="card-head">
           <h2 id="sec-doc-meta" className="card-title">Document settings</h2>

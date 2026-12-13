@@ -379,6 +379,30 @@ input:disabled {
   font-weight: 600;
 }
 
+.card-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+.card-quickfill {
+  background: var(--surface);
+  border-color: var(--border-control);
+}
+
+.quickfill-sample-row,
+.quickfill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quickfill-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .field {
   display: flex;
   flex-direction: column;
